@@ -1,0 +1,17 @@
+{
+  "name": "nginx-lint",
+  "version": "0.1.0",
+  "description": "Find the mistakes in an nginx configuration before a reload does: TLS listeners without certificates, deprecated TLS versions, duplicate server names and locations, proxy_pass without a Host header, add_header inheritance traps and more.",
+  "type": "module",
+  "bin": { "nginx-lint": "bin/nginx-lint.js" },
+  "main": "src/rules.js",
+  "files": ["bin", "src", "README.md", "LICENSE"],
+  "scripts": { "test": "node --test test/parse.test.js test/rules.test.js test/cli.test.js" },
+  "engines": { "node": ">=18" },
+  "keywords": ["nginx", "lint", "config", "devops", "cli", "devtools"],
+  "license": "MIT",
+  "author": "Lumio",
+  "repository": { "type": "git", "url": "git+https://github.com/lumiocraft/lumio-nginx-lint.git" },
+  "bugs": { "url": "https://github.com/lumiocraft/lumio-nginx-lint/issues" },
+  "homepage": "https://github.com/lumiocraft/lumio-nginx-lint#readme"
+}
