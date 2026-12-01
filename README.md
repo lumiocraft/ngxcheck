@@ -1,10 +1,10 @@
-# nginx-lint
+# holdfast
 
 Find the mistakes in an nginx configuration before a reload does.
 
-`nginx-lint` reads a configuration the way nginx does, then reports the things that break a site quietly: a TLS listener with no certificate, a certificate no listener uses, TLS 1.0 still enabled, two `server` blocks claiming the same name, `proxy_pass` without a `Host` header, `add_header` in a location silently dropping the security headers set on the server, `proxy_pass` inside `if`, a location that serves files without `try_files`.
+`holdfast` reads a configuration the way nginx does, then reports the things that break a site quietly: a TLS listener with no certificate, a certificate no listener uses, TLS 1.0 still enabled, two `server` blocks claiming the same name, `proxy_pass` without a `Host` header, `add_header` in a location silently dropping the security headers set on the server, `proxy_pass` inside `if`, a location that serves files without `try_files`.
 
-![nginx-lint reporting ten findings in a small site configuration](docs/terminal.png)
+![holdfast reporting ten findings in a small site configuration](docs/terminal.png)
 
 The config in that screenshot is `examples/nginx.conf` in this repo: a two-server site with the mistakes people actually ship. The tool is a static analyser, so it needs no nginx binary, no root and no network.
 
@@ -17,8 +17,8 @@ Real output on a production-grade config: the HTML5 Boilerplate `nginx.conf` (19
 ## Install
 
 ```sh
-npm install -g nginx-lint
-npx nginx-lint /etc/nginx/nginx.conf
+npm install -g holdfast
+npx holdfast /etc/nginx/nginx.conf
 ```
 
 Node 18 or newer. No dependencies.
@@ -26,10 +26,10 @@ Node 18 or newer. No dependencies.
 ## Use
 
 ```sh
-nginx-lint /etc/nginx/nginx.conf
-nginx-lint nginx.conf conf.d/*.conf
-nginx-lint nginx.conf --fail-on warning    # CI gate
-nginx-lint nginx.conf --json               # for scripts
+holdfast /etc/nginx/nginx.conf
+holdfast nginx.conf conf.d/*.conf
+holdfast nginx.conf --fail-on warning    # CI gate
+holdfast nginx.conf --json               # for scripts
 ```
 
 | Option | Meaning |
@@ -70,8 +70,8 @@ The parser is deliberately simple: a missing `;` joins the following directive i
 ## Development
 
 ```sh
-git clone https://github.com/lumiocraft/lumio-nginx-lint
-cd lumio-nginx-lint
+git clone https://github.com/lumiocraft/lumio-holdfast
+cd lumio-holdfast
 npm test
 ```
 
