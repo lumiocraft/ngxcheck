@@ -16,4 +16,4 @@ jobs:
           node-version: ${{ matrix.node }}
       - run: npm test
       - name: lint the example config
-        run: node bin/nginx-lint.js examples/nginx.conf --no-color --fail-on error || true
+        run: node bin/ngxcheck.js examples/nginx.conf --no-color --fail-on error || true

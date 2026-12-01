@@ -9,7 +9,7 @@ const BIN = new URL('../bin/ngxcheck.js', import.meta.url).pathname;
 const run = (args) => spawnSync(process.execPath, [BIN, ...args], { encoding: 'utf8' });
 
 test('a clean file exits 0 and says so', () => {
-  const dir = mkdtempSync(join(tmpdir(), 'nginxlint-'));
+  const dir = mkdtempSync(join(tmpdir(), 'ngxcheck-'));
   const file = join(dir, 'ok.conf');
   writeFileSync(file, 'http { server_tokens off; server { listen 443 ssl; server_name a.com;\nssl_certificate /c.pem; ssl_certificate_key /k.pem;\nlocation / { try_files $uri /index.html; } } }');
   const result = run([file, '--no-color']);
@@ -19,7 +19,7 @@ test('a clean file exits 0 and says so', () => {
 });
 
 test('findings at the fail level exit 1 and --json carries them', () => {
-  const dir = mkdtempSync(join(tmpdir(), 'nginxlint-'));
+  const dir = mkdtempSync(join(tmpdir(), 'ngxcheck-'));
   const file = join(dir, 'bad.conf');
   writeFileSync(file, 'http { ssl_protocols TLSv1; }');
   const text = run([file, '--no-color']);
@@ -35,7 +35,7 @@ test('findings at the fail level exit 1 and --json carries them', () => {
 });
 
 test('--fail-on warning also fails on warnings', () => {
-  const dir = mkdtempSync(join(tmpdir(), 'nginxlint-'));
+  const dir = mkdtempSync(join(tmpdir(), 'ngxcheck-'));
   const file = join(dir, 'warn.conf');
   writeFileSync(file, 'http { server_tokens off; server { location / { proxy_pass http://127.0.0.1:3000; } } }');
   assert.equal(run([file, '--no-color']).status, 0);
@@ -44,7 +44,7 @@ test('--fail-on warning also fails on warnings', () => {
 });
 
 test('an unparsable file exits 2', () => {
-  const dir = mkdtempSync(join(tmpdir(), 'nginxlint-'));
+  const dir = mkdtempSync(join(tmpdir(), 'ngxcheck-'));
   const file = join(dir, 'broken.conf');
   writeFileSync(file, 'http { server { listen 80;');
   const result = run([file, '--no-color']);

@@ -70,8 +70,8 @@ The parser is deliberately simple: a missing `;` joins the following directive i
 ## Development
 
 ```sh
-git clone https://github.com/lumiocraft/lumio-ngxcheck
-cd lumio-ngxcheck
+git clone https://github.com/lumiocraft/ngxcheck
+cd ngxcheck
 npm test
 ```
 
