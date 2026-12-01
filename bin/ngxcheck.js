@@ -4,10 +4,10 @@ import { parse, ParseError } from '../src/parse.js';
 import { lint, summarize } from '../src/rules.js';
 import { formatFindings, formatSummary, exitCodeFor } from '../src/report.js';
 
-const HELP = `holdfast - find the mistakes in an nginx configuration before a reload does
+const HELP = `ngxcheck - find the mistakes in an nginx configuration before a reload does
 
 Usage
-  holdfast <nginx.conf ...> [options]
+  ngxcheck <nginx.conf ...> [options]
 
 Options
   --json               print every finding as JSON
@@ -99,7 +99,7 @@ function main(argv) {
     }
   }
 
-  for (const item of unreadable) process.stderr.write(`holdfast: ${item.file}: ${item.message}\n`);
+  for (const item of unreadable) process.stderr.write(`ngxcheck: ${item.file}: ${item.message}\n`);
 
   const counts = summarize(findings);
   // A file that could not be read or parsed is not a lint result: exit 2 so CI
@@ -111,7 +111,7 @@ function main(argv) {
     return code;
   }
 
-  const lines = ['holdfast 0.1.0'];
+  const lines = ['ngxcheck 0.1.0'];
   if (findings.length > 0 && !options.quiet) {
     lines.push('');
     lines.push(formatFindings(findings, options));
@@ -123,7 +123,7 @@ function main(argv) {
 }
 
 function fail(message) {
-  process.stderr.write(`holdfast: ${message}\n\n${HELP}`);
+  process.stderr.write(`ngxcheck: ${message}\n\n${HELP}`);
   process.exit(64);
 }
 

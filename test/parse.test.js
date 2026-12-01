@@ -30,7 +30,7 @@ test('an unterminated block is a parse error with a line number', () => {
 });
 
 test('a missing semicolon joins the next line into one directive', () => {
-  // Documented limitation: without a directive schema holdfast cannot tell
+  // Documented limitation: without a directive schema ngxcheck cannot tell
   // "listen 80 server_name x" from a real multi-argument directive, so it keeps
   // them together instead of guessing. The line number still points at the start.
   const ast = parse('listen 80\nserver_name x;\n');

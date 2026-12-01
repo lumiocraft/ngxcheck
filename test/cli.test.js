@@ -5,7 +5,7 @@ import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-const BIN = new URL('../bin/holdfast.js', import.meta.url).pathname;
+const BIN = new URL('../bin/ngxcheck.js', import.meta.url).pathname;
 const run = (args) => spawnSync(process.execPath, [BIN, ...args], { encoding: 'utf8' });
 
 test('a clean file exits 0 and says so', () => {
@@ -56,7 +56,7 @@ test('an unparsable file exits 2', () => {
 test('a missing file is reported and exits 2', () => {
   const result = run(['/nope/nginx.conf']);
   assert.equal(result.status, 2);
-  assert.match(result.stderr, /holdfast:/);
+  assert.match(result.stderr, /ngxcheck:/);
 });
 
 test('bad usage exits 64', () => {
