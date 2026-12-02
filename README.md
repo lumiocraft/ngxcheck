@@ -91,3 +91,7 @@ npm test
 22 tests: the parser (quotes, escapes, comments, line numbers, unclosed blocks), every rule on a minimal config that should and should not trigger it, and the CLI (exit codes, `--json`, `--fail-on`, unreadable files).
 
 MIT licensed.
+
+---
+
+Made by Lumiocraft - https://github.com/lumiocraft
