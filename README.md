@@ -4,9 +4,21 @@ Find the mistakes in an nginx configuration before a reload does.
 
 `ngxcheck` reads a configuration the way nginx does, then reports the things that break a site quietly: a TLS listener with no certificate, a certificate no listener uses, TLS 1.0 still enabled, two `server` blocks claiming the same name, `proxy_pass` without a `Host` header, `add_header` in a location silently dropping the security headers set on the server, `proxy_pass` inside `if`, a location that serves files without `try_files`.
 
-![ngxcheck reporting ten findings in a small site configuration](docs/terminal.png)
+**1. The problem: a config that passes `nginx -t`** (`examples/nginx.conf`, flagged lines in red)
 
-The config in that screenshot is `examples/nginx.conf` in this repo: a two-server site with the mistakes people actually ship. The tool is a static analyser, so it needs no nginx binary, no root and no network.
+![examples/nginx.conf with the lines ngxcheck flags marked](docs/1-input.png)
+
+**2. Run it**
+
+![ngxcheck output: 2 errors, 4 warnings, 3 notes](docs/2-run.png)
+
+**3. Use the result in CI** (exit code 1 on errors, `--json` for scripts, `--fail-on never` to only report)
+
+![ngxcheck --quiet, --json and --fail-on never](docs/3-result.png)
+
+The screenshots are terminal output of the real commands, rendered to PNG.
+
+The config in the first screenshot is `examples/nginx.conf` in this repo: a two-server site with the mistakes people actually ship. The tool is a static analyser, so it needs no nginx binary, no root and no network.
 
 ## Why
 
