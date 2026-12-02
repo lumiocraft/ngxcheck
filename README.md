@@ -17,8 +17,9 @@ Real output on a production-grade config: the HTML5 Boilerplate `nginx.conf` (19
 ## Install
 
 ```sh
-npm install -g ngxcheck
-npx ngxcheck /etc/nginx/nginx.conf
+npx github:lumiocraft/ngxcheck /etc/nginx/nginx.conf
+# or install it globally
+npm install -g github:lumiocraft/ngxcheck
 ```
 
 Node 18 or newer. No dependencies.
