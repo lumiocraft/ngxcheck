@@ -20,6 +20,22 @@ The screenshots are terminal output of the real commands, rendered to PNG.
 
 The config in the first screenshot is `examples/nginx.conf` in this repo: a two-server site with the mistakes people actually ship. The tool is a static analyser, so it needs no nginx binary, no root and no network.
 
+## Start here
+
+1. Install it, or run it with `npx` and skip the install:
+
+   ```sh
+   npm install -g github:lumiocraft/ngxcheck
+   ```
+
+2. Check a config:
+
+   ```sh
+   ngxcheck /etc/nginx/nginx.conf
+   ```
+
+3. It prints each finding with file, line and rule. `--fail-on warning` turns it into a CI gate; [Use](#use) has the rest.
+
 ## Why
 
 The usual way to catch these is `nginx -t`, which only tells you the file parses, and a security scanner, which only looks for the dangerous cases. Neither tells you that your `location /admin/` block dropped the `X-Frame-Options` header from the server block, or that your second `server_name example.com` can never be reached.
