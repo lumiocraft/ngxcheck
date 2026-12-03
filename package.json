@@ -1,17 +1,40 @@
 {
   "name": "ngxcheck",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Find the mistakes in an nginx configuration before a reload does: TLS listeners without certificates, deprecated TLS versions, duplicate server names and locations, proxy_pass without a Host header, add_header inheritance traps and more.",
   "type": "module",
-  "bin": { "ngxcheck": "bin/ngxcheck.js" },
+  "bin": {
+    "ngxcheck": "bin/ngxcheck.js"
+  },
   "main": "src/rules.js",
-  "files": ["bin", "src", "README.md", "LICENSE"],
-  "scripts": { "test": "node --test test/parse.test.js test/rules.test.js test/cli.test.js" },
-  "engines": { "node": ">=18" },
-  "keywords": ["nginx", "lint", "config", "devops", "cli", "devtools"],
+  "files": [
+    "bin",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/parse.test.js test/rules.test.js test/cli.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "nginx",
+    "lint",
+    "config",
+    "devops",
+    "cli",
+    "devtools"
+  ],
   "license": "MIT",
   "author": "Lumiocraft",
-  "repository": { "type": "git", "url": "git+https://github.com/lumiocraft/ngxcheck.git" },
-  "bugs": { "url": "https://github.com/lumiocraft/ngxcheck/issues" },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lumiocraft/ngxcheck.git"
+  },
+  "bugs": {
+    "url": "https://github.com/lumiocraft/ngxcheck/issues"
+  },
   "homepage": "https://github.com/lumiocraft/ngxcheck#readme"
 }
