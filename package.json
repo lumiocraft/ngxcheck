@@ -10,7 +10,7 @@
   "engines": { "node": ">=18" },
   "keywords": ["nginx", "lint", "config", "devops", "cli", "devtools"],
   "license": "MIT",
-  "author": "Lumio",
+  "author": "Lumiocraft",
   "repository": { "type": "git", "url": "git+https://github.com/lumiocraft/ngxcheck.git" },
   "bugs": { "url": "https://github.com/lumiocraft/ngxcheck/issues" },
   "homepage": "https://github.com/lumiocraft/ngxcheck#readme"
